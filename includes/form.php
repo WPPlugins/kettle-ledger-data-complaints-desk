@@ -141,18 +141,35 @@ function dcdesk_length( $text ) {
 }
 
 /**
- * Allows five sends an hour from one connection. Only a scrambled form of the address is kept, for an hour.
+ * Allows five sends an hour from one visitor, and thirty from one connection.
+ *
+ * Behind a proxy or a service such as Cloudflare, every visitor can seem to share one connection. The
+ * headers those services add tell visitors apart, but anyone can fake them, so the connection has its own
+ * limit too. Only scrambled forms of the addresses are kept, for an hour.
  *
  * @return bool
  */
 function dcdesk_allow_send() {
 	$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-	$key     = 'dcdesk_' . substr( wp_hash( $address ), 0, 20 );
-	$count   = (int) get_transient( $key );
-	if ( $count >= 5 ) {
-		return false;
+	$visitor = $address;
+	foreach ( array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR' ) as $header ) {
+		if ( ! empty( $_SERVER[ $header ] ) ) {
+			$visitor .= '|' . sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) );
+			break;
+		}
 	}
-	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
+	$limits = array(
+		'dcdesk_v_' . substr( wp_hash( $visitor ), 0, 20 ) => 5,
+		'dcdesk_c_' . substr( wp_hash( $address ), 0, 20 ) => 30,
+	);
+	foreach ( $limits as $key => $limit ) {
+		if ( (int) get_transient( $key ) >= $limit ) {
+			return false;
+		}
+	}
+	foreach ( array_keys( $limits ) as $key ) {
+		set_transient( $key, (int) get_transient( $key ) + 1, HOUR_IN_SECONDS );
+	}
 	return true;
 }
 

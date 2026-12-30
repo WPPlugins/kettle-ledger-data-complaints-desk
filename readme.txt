@@ -4,7 +4,7 @@ Tags: data protection, complaints, uk gdpr, privacy, ico
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,7 @@ The ICO counts from the day after the complaint arrives. If day 30 is a weekend 
 
 = Privacy =
 
-Complaints are stored in your own WordPress database and can be seen only by administrators. The plugin makes no requests to other servers, sets no cookies and collects no statistics. Emails go out through your site's normal email. To limit abuse, a scrambled version of the sender's internet address is kept for one hour.
+Complaints are stored in your own WordPress database and can be seen only by administrators. The plugin makes no requests to other servers, sets no cookies and collects no statistics. Emails go out through your site's normal email. To limit abuse, scrambled versions of the sender's internet address are kept for one hour.
 
 = Please read before using =
 
@@ -79,6 +79,11 @@ No. Only users who can manage the site's settings.
 No. Everything in this plugin is free, with nothing locked.
 
 == Changelog ==
+
+= 1.0.1 =
+* Reminders are no longer lost if the daily check misses a day or an email can't be sent: the next check sends them.
+* A complaint added late, with fewer than 14 days left, now gets a reminder at the next check.
+* On sites behind a proxy or a service such as Cloudflare, visitors no longer share one limit of five complaints an hour.
 
 = 1.0.0 =
 * First version.

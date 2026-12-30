@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Kettle & Ledger Data Complaints Desk
  * Description:       A data protection complaints form, a private log with the 30-day acknowledgement date worked out, and privacy notice wording. Made for the UK rule that started on 19 June 2026.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            kettleandledger
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DCDESK_VERSION', '1.0.0' );
+define( 'DCDESK_VERSION', '1.0.1' );
 define( 'DCDESK_FILE', __FILE__ );
 define( 'DCDESK_TYPE', 'dcdesk_complaint' );
 define( 'DCDESK_CAP', 'manage_options' );

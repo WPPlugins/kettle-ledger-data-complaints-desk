@@ -1,0 +1,22 @@
+.dcdesk { max-width: 40rem; }
+.dcdesk * { box-sizing: border-box; }
+.dcdesk-field { margin: 0 0 1.4rem; }
+.dcdesk-field label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.dcdesk-hint { display: block; font-size: .9em; opacity: .8; margin-bottom: .4rem; }
+.dcdesk-error { display: block; font-weight: 600; color: #b3261e; background: #fff; padding: .15rem 0; margin-bottom: .4rem; }
+.dcdesk-field input,
+.dcdesk-field textarea { width: 100%; max-width: 100%; font: inherit; color: #1d2327; background: #fff; border: 1px solid #6b7075; border-radius: 4px; padding: .6rem .7rem; }
+.dcdesk-field [aria-invalid="true"] { border: 2px solid #b3261e; }
+.dcdesk-field input:focus-visible,
+.dcdesk-field textarea:focus-visible { outline: 3px solid #2271b1; outline-offset: 2px; }
+.dcdesk-check label { display: block; }
+.dcdesk-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.dcdesk-send { cursor: pointer; }
+.dcdesk-errors,
+.dcdesk-done { color: #1d2327; background: #fff; border: 2px solid #b3261e; border-radius: 4px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; }
+.dcdesk-done { border-color: #1f7a3f; }
+.dcdesk-errors p,
+.dcdesk-done p { margin: 0 0 .4rem; }
+.dcdesk-errors ul { margin: 0; padding-left: 1.2rem; }
+.dcdesk-errors a { color: #b3261e; }
+.dcdesk-more { margin-top: 1.5rem; font-size: .95em; overflow-wrap: anywhere; }

@@ -1,0 +1,26 @@
+.dcdesk-admin { max-width: 1100px; }
+.dcdesk-box { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 4px 20px 16px; margin: 16px 0; }
+.dcdesk-next { border-left: 4px solid #dba617; }
+.dcdesk-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 20px; }
+.dcdesk-admin dt { font-weight: 600; margin-top: 10px; }
+.dcdesk-admin dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.dcdesk-admin pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f6f7f7; padding: 12px; }
+.dcdesk-notes li { margin-bottom: 12px; overflow-wrap: anywhere; }
+.dcdesk-notes span { color: #50575e; }
+.dcdesk-warn { border-left: 4px solid #dba617; padding-left: 10px; }
+.dcdesk-tag { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 12px; line-height: 1.6; font-weight: 600; vertical-align: middle; background: #f0f0f1; color: #1d2327; }
+.dcdesk-late { background: #b3261e; color: #fff; }
+.dcdesk-soon { background: #fcf0c8; color: #5a4300; }
+.dcdesk-new { background: #dbe9f6; color: #0a4166; }
+.dcdesk-closed { background: #dcefe2; color: #14532d; }
+.dcdesk-add p > label:first-child:not(:has(input)) { display: block; font-weight: 600; margin-bottom: 4px; }
+.dcdesk-add .description { display: block; margin-top: 4px; }
+.dcdesk-add select { max-width: 100%; }
+@media (max-width: 782px) {
+	.dcdesk-columns { display: block; }
+	.dcdesk-table thead { display: none; }
+	.dcdesk-table tr { display: block; padding: 8px 0; }
+	.dcdesk-table td { display: block; padding: 4px 12px; }
+	.dcdesk-table td::before { content: attr(data-label) ": "; font-weight: 600; }
+	.dcdesk-admin .button { white-space: normal; }
+}
